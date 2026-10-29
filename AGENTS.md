@@ -162,8 +162,9 @@ application — an un-bumped change is a defect.
 - Pure documentation-only commits do not need a bump.
 
 Encoding is `(major << 8) | minor`, mirroring `fw_version` in `fw_header_t`.
-A chronological version-review / changelog file is planned; once it exists, add
-an entry there in the same commit as the bump.
+Changelog: every version bump of any repo also adds an entry (`DATE -- reason`, appended
+at the end) to `CHANGELOG.md` and the identical `CHANGELOG.txt` in this repo - one shared
+file for the whole family; in this repo add it in the same commit as the bump.
 
 Note the bootloader version is independent of application `fw_version` — do not
 try to keep them aligned.

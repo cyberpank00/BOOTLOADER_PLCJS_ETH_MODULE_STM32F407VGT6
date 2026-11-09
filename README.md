@@ -433,6 +433,7 @@ count (BCD), `TT` = I/O type code.
 | `4ao`   | 4  | Analog Output   (06) | `0x504C0406` | `0x010101` |
 | `8aic`  | 8  | Analog In current (04) | `0x504C0804` | `0x010101` |
 | `8aoc`  | 8  | Analog Out current (06) | `0x504C0806` | `0x010101` |
+| `8uai`  | 8  | Universal Analog In (07) | `0x504C0807` | `0x010101` |
 
 The table lives in [`scripts/variants.csv`](scripts/variants.csv) and is the
 single source of truth. Add a new board = add one row.

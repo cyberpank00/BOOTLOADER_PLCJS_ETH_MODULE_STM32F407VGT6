@@ -281,6 +281,7 @@ Sibling repos under `E:\STM_Programming\`:
 | `PLCJS_ETH_MODULE_4RTD_D4MG_...` | `0x504C0403` | `0x04D1` | 4x RTD, HW2.1 (`hw_revision 0x020100`, ADS1220). **Uses sector 11 for write-once calibration.** HW1.x boards need an `0x010101` build (firmware tag `hw1.1-last`). |
 | `PLCJS_ETH_MODULE_8AIC_D4MG_...` | `0x504C0804` | `0x08AC` | 8x 4–20 mA current inputs (two ADS1220). STAT_LED/FACT_RES on PE9/PE10 like 4RTD. **Also uses sector 11 for write-once calibration.** |
 | `PLCJS_ETH_MODULE_8AOC_D4MG_...` | `0x504C0806` | `0x08A0` | 8x 0–20 mA current outputs (DAC80508 + XTR111). PE9/PE10. **Also uses sector 11 for write-once calibration.** |
+| `PLCJS_ETH_MODULE_8UAI_D4MG_...` | `0x504C0807` | `0x08A7` | 8 universal analog inputs (ADS8688 + TPIC6C595/74HC595 key chain). PE9/PE10. Sector 11 **not** used. SYSCLK 160 MHz (own clock tree; irrelevant to the bootloader). |
 | `PLCJS_Module_ModbusTool` | — | — | Qt6 client; `FwWorker`/`BootloaderProtocol` implement this repo's OTA protocol, `Pdp.cpp` the discovery protocol. |
 
 `scripts/variants.csv` additionally declares `4aic`, `4aiv` and `4ao`, which have

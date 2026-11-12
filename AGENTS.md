@@ -282,6 +282,7 @@ Sibling repos under `E:\STM_Programming\`:
 | `PLCJS_ETH_MODULE_8AIC_D4MG_...` | `0x504C0804` | `0x08AC` | 8x 4–20 mA current inputs (two ADS1220). STAT_LED/FACT_RES on PE9/PE10 like 4RTD. **Also uses sector 11 for write-once calibration.** |
 | `PLCJS_ETH_MODULE_8AOC_D4MG_...` | `0x504C0806` | `0x08A0` | 8x 0–20 mA current outputs (DAC80508 + XTR111). PE9/PE10. **Also uses sector 11 for write-once calibration.** |
 | `PLCJS_ETH_MODULE_8UAI_D4MG_...` | `0x504C0807` | `0x08A7` | 8 universal analog inputs (ADS8688 + TPIC6C595/74HC595 key chain). PE9/PE10. Sector 11 **not** used. SYSCLK 160 MHz (own clock tree; irrelevant to the bootloader). |
+| `PLCJS_ETH_MODULE_8AIV_D4MG_...` | `0x504C0805` | `0x08A5` | 8 isolated voltage inputs on one ADS8688 (SPI1 behind an isolator, same wiring as 8UAI, no key chain). PE9/PE10. Sector 11 **not** used. SYSCLK 160 MHz (own clock tree; irrelevant to the bootloader). Bring-up platform for the ADS8688 path. |
 | `PLCJS_Module_ModbusTool` | — | — | Qt6 client; `FwWorker`/`BootloaderProtocol` implement this repo's OTA protocol, `Pdp.cpp` the discovery protocol. |
 
 `scripts/variants.csv` additionally declares `4aic`, `4aiv` and `4ao`, which have

@@ -9,3 +9,4 @@ name,product_id,hw_revision,description
 8aoc,0x504C0806,0x010101,8x Analog Output (current, 0-20 mA)
 8uai,0x504C0807,0x010101,8x Universal Analog Input (ADS8688)
 8aiv,0x504C0805,0x010101,8x Analog Input (voltage, ADS8688)
+8aov,0x504C0808,0x010101,8x Analog Output (voltage 0-10 V, DAC80508)

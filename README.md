@@ -435,6 +435,7 @@ count (BCD), `TT` = I/O type code.
 | `8aoc`  | 8  | Analog Out current (06) | `0x504C0806` | `0x010101` |
 | `8uai`  | 8  | Universal Analog In (07) | `0x504C0807` | `0x010101` |
 | `8aiv`  | 8  | Analog In voltage (05) | `0x504C0805` | `0x010101` |
+| `8aov`  | 8  | Analog Out voltage (08) | `0x504C0808` | `0x010101` |
 
 The table lives in [`scripts/variants.csv`](scripts/variants.csv) and is the
 single source of truth. Add a new board = add one row.
@@ -511,7 +512,7 @@ is refused and the board stays in the bootloader. For service cases:
 The script checks the image vectors and `fw_header_t`, takes product/hw/version
 from the header, builds the metadata, then programs the application (sectors
 6-7) and, last, the metadata (sector 5), and resets the board. The bootloader
-(0-4), settings (10) and the 4RTD/8AIC/8AOC calibration (11) are untouched and no
+(0-4), settings (10) and the 4RTD/8AIC/8AOC/8AOV calibration (11) are untouched and no
 mass erase is performed. The order is power-cut safe: if the write is
 interrupted between the application and the metadata, the old metadata no longer
 matches by CRC, the board stays in the bootloader and recovers over OTA. An

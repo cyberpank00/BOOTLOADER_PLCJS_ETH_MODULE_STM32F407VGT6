@@ -50,7 +50,7 @@ metadata (sector 5). It is needed because since 1.8 `boot_entry_should_stay()`
 CRC-checks the installed image against `app_image_size/app_image_crc32` from the
 metadata before every boot — an app flashed over SWD (IDE/debugger, ST-Link
 `-w`) without matching metadata keeps the board in the bootloader. Never
-mass-erase: sector 11 holds the write-once calibration of 4RTD/8AIC/8AOC.
+mass-erase: sector 11 holds the write-once calibration of 4RTD/8AIC/8AOC and the 8AOV journal.
 
 Host tests live in `tests/`: configure with a native C compiler using
 `cmake -S tests -B build/host-tests -G Ninja -DCMAKE_C_COMPILER=gcc`, build, then
@@ -283,6 +283,7 @@ Sibling repos under `E:\STM_Programming\`:
 | `PLCJS_ETH_MODULE_8AOC_D4MG_...` | `0x504C0806` | `0x08A0` | 8x 0–20 mA current outputs (DAC80508 + XTR111). PE9/PE10. **Also uses sector 11 for write-once calibration.** |
 | `PLCJS_ETH_MODULE_8UAI_D4MG_...` | `0x504C0807` | `0x08A7` | 8 universal analog inputs (ADS8688 + TPIC6C595/74HC595 key chain). PE9/PE10. Sector 11 **not** used. SYSCLK 160 MHz (own clock tree; irrelevant to the bootloader). |
 | `PLCJS_ETH_MODULE_8AIV_D4MG_...` | `0x504C0805` | `0x08A5` | 8 isolated voltage inputs on one ADS8688 (SPI1 behind an isolator, same wiring as 8UAI, no key chain). PE9/PE10. Sector 11 **not** used. SYSCLK 160 MHz (own clock tree; irrelevant to the bootloader). Bring-up platform for the ADS8688 path. |
+| `PLCJS_ETH_MODULE_8AOV_D4MG_...` | `0x504C0808` | `0x08A8` | 8x 0–10 V voltage outputs (DAC80508 + MCP3008 readback). Same MCU pins as 8AOC. **Uses sectors 10 and 11** for its A/B settings/calibration journal. |
 | `PLCJS_Module_ModbusTool` | — | — | Qt6 client; `FwWorker`/`BootloaderProtocol` implement this repo's OTA protocol, `Pdp.cpp` the discovery protocol. |
 
 `scripts/variants.csv` additionally declares `4aic`, `4aiv` and `4ao`, which have

@@ -29,7 +29,12 @@ add_executable(${CMAKE_PROJECT_NAME})
 #   e.g. hw:01.02.03 = 0x010203
 # OTA validation: product_id exact match + major byte match only.
 set(PRODUCT_ID   "0x504C1201" CACHE STRING "Product ID for this module variant (0x504C=PL family; see scripts/variants.csv)")
-set(HW_REVISION  "0x010101"   CACHE STRING "HW revision (major<<16|minor<<8|patch), e.g. hw:01.01.01 = 0x010101")
+if(PRODUCT_ID EQUAL 0x504C1201)
+    set(default_hw_revision "0x020000")
+else()
+    set(default_hw_revision "0x010101")
+endif()
+set(HW_REVISION "${default_hw_revision}" CACHE STRING "HW revision (major<<16|minor<<8|patch)")
 
 # ---------- Compile definitions ------------------------------------------
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE

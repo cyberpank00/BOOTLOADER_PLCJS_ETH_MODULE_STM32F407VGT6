@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 #include "stm32f4xx_hal.h"
+#include "flash_map.h"
 
 void Error_Handler(void);
 void SystemClock_Config(void);
@@ -24,22 +25,25 @@ void SystemClock_Config(void);
 #define ETHRST_Pin          GPIO_PIN_11
 #define ETHRST_GPIO_Port    GPIOD
 
-/* PRODUCT_ID_DEFAULT is provided by CMake (-DPRODUCT_ID -> PRODUCT_ID_DEFAULT).
- * Fallback keeps a stand-alone compile sane; matches flash_map.h default. */
-#ifndef PRODUCT_ID_DEFAULT
-#define PRODUCT_ID_DEFAULT  0x504C1201u
-#endif
-
 #if (PRODUCT_ID_DEFAULT == 0x504C1202u)   /* 12DO — STAT_LED=PE9, FACT_RES=PE10 */
 #define STAT_LED_Pin        GPIO_PIN_9
 #define STAT_LED_GPIO_Port  GPIOE
 #define FACT_RES_Pin        GPIO_PIN_10
 #define FACT_RES_GPIO_Port  GPIOE
-#elif (PRODUCT_ID_DEFAULT == 0x504C1201u) /* 12DI — STAT_LED=PC6, FACT_RES=PC8 (swapped board rev) */
+#elif (PRODUCT_ID_DEFAULT == 0x504C1201u) /* 12DI */
+#if (HW_REVISION_DEFAULT >> 16) == 2
+#define STAT_LED_Pin        GPIO_PIN_13
+#define STAT_LED_GPIO_Port  GPIOD
+#define FACT_RES_Pin        GPIO_PIN_15
+#define FACT_RES_GPIO_Port  GPIOD
+#elif (HW_REVISION_DEFAULT >> 16) == 1
 #define STAT_LED_Pin        GPIO_PIN_6
 #define STAT_LED_GPIO_Port  GPIOC
 #define FACT_RES_Pin        GPIO_PIN_8
 #define FACT_RES_GPIO_Port  GPIOC
+#else
+#error "Unknown 12DI hardware pinout"
+#endif
 #elif (PRODUCT_ID_DEFAULT == 0x504C0403u) || (PRODUCT_ID_DEFAULT == 0x504C0804u) || \
       (PRODUCT_ID_DEFAULT == 0x504C0806u) /* 4RTD / 8AIC / 8AOC — STAT_LED=PE9, FACT_RES=PE10 */
 #define STAT_LED_Pin        GPIO_PIN_9

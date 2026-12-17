@@ -1,8 +1,7 @@
 <#
 .SYNOPSIS
     Build the PLCJS bootloader for every hardware variant from a single source
-    tree. Each variant differs only in the PRODUCT_ID and HW_REVISION identity
-    constants (the firmware itself is identical across all boards).
+    tree. PRODUCT_ID and HW_REVISION select identity and LED/button pins.
 
 .DESCRIPTION
     Reads scripts/variants.csv (name, product_id, hw_revision, description) and,

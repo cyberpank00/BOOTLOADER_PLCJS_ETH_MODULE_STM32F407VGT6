@@ -68,7 +68,7 @@
 
 /* PRODUCT_ID_DEFAULT and HW_REVISION_DEFAULT can be overridden at build time
  * by passing -DPRODUCT_ID_DEFAULT=<val> and -DHW_REVISION_DEFAULT=<val> to
- * the compiler (e.g. via CMake: -DPRODUCT_ID=0x12D1D4A0 -DHW_REVISION=0x010101).
+ * the compiler (e.g. via CMake: -DPRODUCT_ID=0x504C1201 -DHW_REVISION=0x020000).
  *
  * HW_REVISION encoding: (major << 16) | (minor << 8) | patch
  *   major — full board rework / MCU pinout change  → FW major must match
@@ -82,14 +82,18 @@
 #define PRODUCT_ID_DEFAULT      0x504C1201u  /* "PL" + 12 ch + DI(01) — 12di */
 #endif
 #ifndef HW_REVISION_DEFAULT
+#if PRODUCT_ID_DEFAULT == 0x504C1201u
+#define HW_REVISION_DEFAULT     0x020000u  /* 12DI HW 2.0 */
+#else
 #define HW_REVISION_DEFAULT     0x010101u  /* hw:01.01.01 */
+#endif
 #endif
 /* 16-bit form (major << 8) | minor — the fw_header_t.hw_revision encoding.
  * Always pass THIS to app_validate_header(): a bare (uint16_t) cast of the
  * 24-bit value drops the major byte (0x020100 -> 0x0100, major 1). */
 #define HW_REVISION_DEFAULT_U16 ((uint16_t)(HW_REVISION_DEFAULT >> 8u))
 /* BL version encoding: (major << 8) | minor  — mirrors fw_version in fw_header_t */
-#define BOOTLOADER_VERSION      0x0000010Au  /* 1.10 */
+#define BOOTLOADER_VERSION      0x0000010Bu  /* 1.11 */
 
 /* Maximum firmware block size for Modbus transfer (bytes). */
 #define FW_MAX_BLOCK_SIZE       240u

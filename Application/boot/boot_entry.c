@@ -25,7 +25,7 @@ bool boot_entry_should_stay(const metadata_t *meta)
 {
     /* 1. Software request from the application (magic in no-init RAM). The
      *    physical button is no longer used to enter the bootloader — in the
-     *    application PC6 is dedicated to factory reset. */
+     *    application FACT_RES is dedicated to factory reset. */
     if (boot_entry_software_request()) {
         return true;
     }

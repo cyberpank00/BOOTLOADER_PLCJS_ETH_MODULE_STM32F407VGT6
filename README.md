@@ -1,8 +1,8 @@
 # BOOTLOADER_PLCJS_ETH_MODULE_STM32F407VGT6
 
 Universal bootloader for all PLCJS ETH module variants (12di, 12do, 4rtd,
-4aic, 4aiv, 4ao, ...). The firmware is identical for every board; variants
-differ only in the compiled-in `PRODUCT_ID` / `HW_REVISION`
+4aic, 4aiv, 4ao, ...). Build parameters `PRODUCT_ID` / `HW_REVISION`
+select the image identity and board-specific GPIOs
 (see [Building for module variants](#building-for-module-variants)).
 
 Ethernet bootloader for the PLCJS 12-DI module based on `STM32F407VGT6`.
@@ -13,7 +13,11 @@ application region, and then boots the main firmware.
 
 ## Current status
 
-Current bootloader version: **1.10**. The memory contract is:
+12DI: `12di` targets HW 2.0 (PD13/PD15, FW 2.x). `12di-legacy` is only for
+the old PC6/PC8 layout (FW 1.x). The PCB tagged `hw-12di-1.0` already uses
+PD13/PD15 on U4, not PC6/PC8. Do not select the legacy image by PCB tag alone.
+
+Current bootloader version: **1.11**. The memory contract is:
 
 - bootloader flash base: `0x08000000`
 - application flash base: `0x08040000`
@@ -68,8 +72,8 @@ Identity constants (defaults for the 12-DI/D4MG variant, CMake-configurable):
 | Constant | Default | CMake flag |
 |---|---|---|
 | `PRODUCT_ID_DEFAULT` | `0x504C1201` | `-DPRODUCT_ID=0x...` |
-| `HW_REVISION_DEFAULT` | `0x010101` | `-DHW_REVISION=0x...` |
-| `BOOTLOADER_VERSION` | `1.10` | — |
+| `HW_REVISION_DEFAULT` | `0x020000` | `-DHW_REVISION=0x...` |
+| `BOOTLOADER_VERSION` | `1.11` | — |
 | `FW_MAX_BLOCK_SIZE` | `240` bytes | — |
 
 ## Network configuration
@@ -390,7 +394,7 @@ transitions.
 
 Project build system: `CMake + Ninja`.
 
-Default build (12DI, `PRODUCT_ID=0x504C1201`, `HW_REVISION=0x010101`):
+Default build (12DI, `PRODUCT_ID=0x504C1201`, `HW_REVISION=0x020000`):
 
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
@@ -405,10 +409,8 @@ Outputs:
 
 ## Building for module variants
 
-The bootloader firmware is **identical for every board type** — all variants
-share the same MCU core (Ethernet PHY + status LED on PC8), and the differing
-I/O section is not touched by the bootloader. Variants differ *only* in two
-compile-time identity constants:
+The bootloader uses shared sources, not a universal binary. Two build parameters
+select the image identity and the `STAT_LED` / `FACT_RES` pins in `Core/Inc/main.h`:
 
 - `PRODUCT_ID` — unique per board type (OTA requires an exact match)
 - `HW_REVISION` — PCB revision, `(major << 16) | (minor << 8) | patch`
@@ -425,7 +427,8 @@ count (BCD), `TT` = I/O type code.
 
 | Variant | Channels | I/O type | PRODUCT_ID | HW_REVISION |
 |---------|----------|----------|------------|-------------|
-| `12di`  | 12 | Digital Input   (01) | `0x504C1201` | `0x010101` |
+| `12di`  | 12 | Digital Input   (01) | `0x504C1201` | `0x020000` |
+| `12di-legacy` | 12 | Digital Input (PC6/PC8) | `0x504C1201` | `0x010101` |
 | `12do`  | 12 | Digital Output  (02) | `0x504C1202` | `0x010101` |
 | `4rtd`  | 4  | RTD temperature (03) | `0x504C0403` | `0x020100` (HW2.1) |
 | `4aic`  | 4  | Analog In current (04) | `0x504C0404` | `0x010101` |

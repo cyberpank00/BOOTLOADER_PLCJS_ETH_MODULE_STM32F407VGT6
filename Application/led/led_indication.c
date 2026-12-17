@@ -6,7 +6,7 @@
  *  the ISR compares a free-running counter with the requested level. This
  *  gives the IDLE state a 1 Hz fade in / fade out (same look as the module
  *  firmwares' fault indication) while the other patterns simply use level 0
- *  or LED_LEVEL_MAX. The pin differs per variant (PE9 / PC6) so a hardware
+ *  or LED_LEVEL_MAX. The pin differs per variant so a hardware
  *  timer channel would not be uniform; TIM7 has no outputs and is free here.
  *  led_indication_deinit() stops the timer before the jump to the application.
  */
@@ -16,7 +16,7 @@
 #include "main.h"
 
 /* Per-variant STAT_LED pin/port (see main.h). On 12DO & 4RTD this is PE9; on
- * 12DI it is PC6. Must never be a DQ output pin. */
+ * 12DI it is PD13 (HW 2.x) or PC6 (HW 1.x). Must never be a DQ output pin. */
 #define LED_PORT    STAT_LED_GPIO_Port
 #define LED_PIN     STAT_LED_Pin
 

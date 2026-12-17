@@ -6,8 +6,8 @@ user-facing documentation lives in `README.md` / `README_RU.md`, and the
 update-utility protocol spec in `FW_UTIL_PROG_SPEC/`.
 
 **This bootloader serves every module variant.** The code is identical across
-boards; variants differ only in the `PRODUCT_ID` / `HW_REVISION` identity
-constants baked in at build time.
+boards; `PRODUCT_ID` / `HW_REVISION` select identity and the LED/button
+pinout at build time.
 
 **This repo owns the contracts the whole workspace depends on.** `flash_map.h`,
 `app_validate.h` (`fw_header_t`) and `scripts/variants.csv` are the
@@ -38,7 +38,9 @@ cmake --build build
 
 `PRODUCT_ID` and `HW_REVISION` are CMake cache variables that become the
 `PRODUCT_ID_DEFAULT` / `HW_REVISION_DEFAULT` compile definitions consumed by
-`flash_map.h`. Defaults are the 12DI values (`0x504C1201`, `0x010101`).
+`flash_map.h`. Defaults are the 12DI values (`0x504C1201`, `0x020000`). For legacy 12DI HW 1.x use `-DHW_REVISION=0x010101` explicitly.
+`12di` uses PD13/PD15; `12di-legacy` is for PC6/PC8 only. The PCB tag
+`hw-12di-1.0` already routes U4 to PD13/PD15, not the legacy layout.
 
 `scripts/make_metadata.ps1` produces a 340-byte sector-5 record for offline SWD
 seeding of an already flashed application. It is not the OTA transport metadata
@@ -152,7 +154,7 @@ because `0x010101` truncates to `0x0101` by coincidence).
 
 **Mandatory.** Every change to bootloader behaviour ships with
 `BOOTLOADER_VERSION` in `Application/flash/flash_map.h` incremented by one minor
-(`0x0000010A` → `0x0000010B`). It is reported over Modbus (IR `0x0002`), so it is
+(`0x0000010B` → `0x0000010C`). It is reported over Modbus (IR `0x0002`), so it is
 the only way to identify which bootloader is on a board that will not boot its
 application — an un-bumped change is a defect.
 

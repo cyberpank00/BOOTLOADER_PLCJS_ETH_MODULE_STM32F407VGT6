@@ -23,7 +23,7 @@ target_include_directories(test_${variant} PRIVATE include
 target_compile_options(test_${variant} PRIVATE -Wall -Wextra -UNDEBUG -Wno-int-to-pointer-cast)
 add_test(NAME ${variant} COMMAND test_${variant})
 endforeach()
-target_compile_definitions(test_boot_hw12 PRIVATE HW_REVISION_DEFAULT=0x010203u)
+target_compile_definitions(test_boot_hw12 PRIVATE HW_REVISION_DEFAULT=0x010203u PRODUCT_ID_DEFAULT=0x504C1202u)
 target_compile_definitions(test_boot_hw21 PRIVATE HW_REVISION_DEFAULT=0x020101u PRODUCT_ID_DEFAULT=0x504C0403u)
 add_executable(test_tcp test_tcp.c ../Application/third_party/nanomodbus/nanomodbus.c)
 target_include_directories(test_tcp PRIVATE include ../Application/modbus ../Application/flash

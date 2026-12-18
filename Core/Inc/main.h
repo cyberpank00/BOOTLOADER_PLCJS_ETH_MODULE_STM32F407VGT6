@@ -31,30 +31,29 @@ void SystemClock_Config(void);
 #define FACT_RES_Pin        GPIO_PIN_10
 #define FACT_RES_GPIO_Port  GPIOE
 #elif (PRODUCT_ID_DEFAULT == 0x504C1201u) /* 12DI */
-#if (HW_REVISION_DEFAULT >> 16) == 2
+#if (HW_REVISION_DEFAULT >> 16) != 2
+#error "12DI supports HW 2.x only; check the cached HW_REVISION"
+#endif
 #define STAT_LED_Pin        GPIO_PIN_13
 #define STAT_LED_GPIO_Port  GPIOD
 #define FACT_RES_Pin        GPIO_PIN_15
 #define FACT_RES_GPIO_Port  GPIOD
-#elif (HW_REVISION_DEFAULT >> 16) == 1
-#define STAT_LED_Pin        GPIO_PIN_6
-#define STAT_LED_GPIO_Port  GPIOC
-#define FACT_RES_Pin        GPIO_PIN_8
-#define FACT_RES_GPIO_Port  GPIOC
-#else
-#error "Unknown 12DI hardware pinout"
-#endif
 #elif (PRODUCT_ID_DEFAULT == 0x504C0403u) || (PRODUCT_ID_DEFAULT == 0x504C0804u) || \
-      (PRODUCT_ID_DEFAULT == 0x504C0806u) /* 4RTD / 8AIC / 8AOC — STAT_LED=PE9, FACT_RES=PE10 */
+      (PRODUCT_ID_DEFAULT == 0x504C0805u) || (PRODUCT_ID_DEFAULT == 0x504C0806u) || \
+      (PRODUCT_ID_DEFAULT == 0x504C0807u) || (PRODUCT_ID_DEFAULT == 0x504C0808u)
+/* 4RTD and all 8-channel boards. PC8 is the key latch clock on 8UAI. */
 #define STAT_LED_Pin        GPIO_PIN_9
 #define STAT_LED_GPIO_Port  GPIOE
 #define FACT_RES_Pin        GPIO_PIN_10
 #define FACT_RES_GPIO_Port  GPIOE
-#else                                      /* other variants — STAT_LED=PC8, FACT_RES=PC6 */
+#elif (PRODUCT_ID_DEFAULT == 0x504C0404u) || (PRODUCT_ID_DEFAULT == 0x504C0405u) || \
+      (PRODUCT_ID_DEFAULT == 0x504C0406u)
 #define STAT_LED_Pin        GPIO_PIN_8
 #define STAT_LED_GPIO_Port  GPIOC
 #define FACT_RES_Pin        GPIO_PIN_6
 #define FACT_RES_GPIO_Port  GPIOC
+#else
+#error "Add the board GPIO mapping before building a new product"
 #endif
 
 #ifdef __cplusplus

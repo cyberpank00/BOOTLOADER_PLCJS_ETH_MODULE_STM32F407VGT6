@@ -84,6 +84,8 @@
 #ifndef HW_REVISION_DEFAULT
 #if PRODUCT_ID_DEFAULT == 0x504C1201u
 #define HW_REVISION_DEFAULT     0x020000u  /* 12DI HW 2.0 */
+#elif PRODUCT_ID_DEFAULT == 0x504C0804u
+#define HW_REVISION_DEFAULT     0x010000u  /* 8AIC HW 1.0 */
 #else
 #define HW_REVISION_DEFAULT     0x010101u  /* hw:01.01.01 */
 #endif
@@ -93,7 +95,7 @@
  * 24-bit value drops the major byte (0x020100 -> 0x0100, major 1). */
 #define HW_REVISION_DEFAULT_U16 ((uint16_t)(HW_REVISION_DEFAULT >> 8u))
 /* BL version encoding: (major << 8) | minor  — mirrors fw_version in fw_header_t */
-#define BOOTLOADER_VERSION      0x0000010Bu  /* 1.11 */
+#define BOOTLOADER_VERSION      0x0000010Cu  /* 1.12 */
 
 /* Maximum firmware block size for Modbus transfer (bytes). */
 #define FW_MAX_BLOCK_SIZE       240u

@@ -1,12 +1,11 @@
 name,product_id,hw_revision,description
 12di,0x504C1201,0x020000,12x Digital Input (HW2.0)
-12di-legacy,0x504C1201,0x010101,12x Digital Input (legacy PC6/PC8 only)
 12do,0x504C1202,0x010101,12x Digital Output
 4rtd,0x504C0403,0x020100,4x RTD temperature input (HW2.1, ADS1220)
 4aic,0x504C0404,0x010101,4x Analog Input (current)
 4aiv,0x504C0405,0x010101,4x Analog Input (voltage)
 4ao,0x504C0406,0x010101,4x Analog Output
-8aic,0x504C0804,0x010101,8x Analog Input (current, 4-20 mA)
+8aic,0x504C0804,0x010000,8x Analog Input (HW1.0, current, 4-20 mA)
 8aoc,0x504C0806,0x010101,8x Analog Output (current, 0-20 mA)
 8uai,0x504C0807,0x010101,8x Universal Analog Input (ADS8688)
 8aiv,0x504C0805,0x010101,8x Analog Input (voltage, ADS8688)

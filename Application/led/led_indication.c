@@ -16,7 +16,7 @@
 #include "main.h"
 
 /* Per-variant STAT_LED pin/port (see main.h). On 12DO & 4RTD this is PE9; on
- * 12DI it is PD13 (HW 2.x) or PC6 (HW 1.x). Must never be a DQ output pin. */
+ * 12DI it is PD13. Must never be a DQ output or a shift-register clock. */
 #define LED_PORT    STAT_LED_GPIO_Port
 #define LED_PIN     STAT_LED_Pin
 

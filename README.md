@@ -13,11 +13,9 @@ application region, and then boots the main firmware.
 
 ## Current status
 
-12DI: `12di` targets HW 2.0 (PD13/PD15, FW 2.x). `12di-legacy` is only for
-the old PC6/PC8 layout (FW 1.x). The PCB tagged `hw-12di-1.0` already uses
-PD13/PD15 on U4, not PC6/PC8. Do not select the legacy image by PCB tag alone.
+12DI: only HW 2.0 (PD13/PD15, FW 2.x) is supported. HW 1.0 is archived.
 
-Current bootloader version: **1.11**. The memory contract is:
+Current bootloader version: **1.12**. The memory contract is:
 
 - bootloader flash base: `0x08000000`
 - application flash base: `0x08040000`
@@ -73,7 +71,7 @@ Identity constants (defaults for the 12-DI/D4MG variant, CMake-configurable):
 |---|---|---|
 | `PRODUCT_ID_DEFAULT` | `0x504C1201` | `-DPRODUCT_ID=0x...` |
 | `HW_REVISION_DEFAULT` | `0x020000` | `-DHW_REVISION=0x...` |
-| `BOOTLOADER_VERSION` | `1.11` | — |
+| `BOOTLOADER_VERSION` | `1.12` | — |
 | `FW_MAX_BLOCK_SIZE` | `240` bytes | — |
 
 ## Network configuration
@@ -428,13 +426,12 @@ count (BCD), `TT` = I/O type code.
 | Variant | Channels | I/O type | PRODUCT_ID | HW_REVISION |
 |---------|----------|----------|------------|-------------|
 | `12di`  | 12 | Digital Input   (01) | `0x504C1201` | `0x020000` |
-| `12di-legacy` | 12 | Digital Input (PC6/PC8) | `0x504C1201` | `0x010101` |
 | `12do`  | 12 | Digital Output  (02) | `0x504C1202` | `0x010101` |
 | `4rtd`  | 4  | RTD temperature (03) | `0x504C0403` | `0x020100` (HW2.1) |
 | `4aic`  | 4  | Analog In current (04) | `0x504C0404` | `0x010101` |
 | `4aiv`  | 4  | Analog In voltage (05) | `0x504C0405` | `0x010101` |
 | `4ao`   | 4  | Analog Output   (06) | `0x504C0406` | `0x010101` |
-| `8aic`  | 8  | Analog In current (04) | `0x504C0804` | `0x010101` |
+| `8aic`  | 8  | Analog In current (04) | `0x504C0804` | `0x010000` |
 | `8aoc`  | 8  | Analog Out current (06) | `0x504C0806` | `0x010101` |
 | `8uai`  | 8  | Universal Analog In (07) | `0x504C0807` | `0x010101` |
 | `8aiv`  | 8  | Analog In voltage (05) | `0x504C0805` | `0x010101` |

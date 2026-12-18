@@ -91,7 +91,6 @@ function main() {
     else if (a === '--csv') csv = true;
     else if (a === '--variant') {
       variant = (argv[++i] || '').toLowerCase();
-      if (variant === '12di-legacy') variant = '12di';
     }
     else if (a === '-h' || a === '--help') { printUsage(); return; }
     else uidHex = (uidHex ? uidHex + ' ' : '') + a;

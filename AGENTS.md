@@ -38,9 +38,8 @@ cmake --build build
 
 `PRODUCT_ID` and `HW_REVISION` are CMake cache variables that become the
 `PRODUCT_ID_DEFAULT` / `HW_REVISION_DEFAULT` compile definitions consumed by
-`flash_map.h`. Defaults are the 12DI values (`0x504C1201`, `0x020000`). For legacy 12DI HW 1.x use `-DHW_REVISION=0x010101` explicitly.
-`12di` uses PD13/PD15; `12di-legacy` is for PC6/PC8 only. The PCB tag
-`hw-12di-1.0` already routes U4 to PD13/PD15, not the legacy layout.
+`flash_map.h`. Defaults are the 12DI values (`0x504C1201`, `0x020000`). Only HW 2.x (PD13/PD15) is supported for 12DI; HW 1.0 is archived.
+BL 1.12 uses PE9/PE10 for all eight-channel modules. PC8 must never be driven on 8UAI (RCLK).
 
 `scripts/make_metadata.ps1` produces a 340-byte sector-5 record for offline SWD
 seeding of an already flashed application. It is not the OTA transport metadata
@@ -281,7 +280,7 @@ Sibling repos under `E:\STM_Programming\`:
 | `PLCJS_ETH_MODULE_12DI_D4MG_...` | `0x504C1201` | `0x12D1` | 12 discrete inputs. Reference variant for shared app subsystems. |
 | `PLCJS_ETH_MODULE_12DQ_D4MG_...` | `0x504C1202` | `0x12D0` | 12 discrete outputs. **Product name is 12DO** (PDP name `12DO_xxxx`, `variants.csv` `12do`, ModbusTool map); only the repo / CMake project / artefact names keep the historical `12DQ` spelling. |
 | `PLCJS_ETH_MODULE_4RTD_D4MG_...` | `0x504C0403` | `0x04D1` | 4x RTD, HW2.1 (`hw_revision 0x020100`, ADS1220). **Uses sector 11 for write-once calibration.** HW1.x boards need an `0x010101` build (firmware tag `hw1.1-last`). |
-| `PLCJS_ETH_MODULE_8AIC_D4MG_...` | `0x504C0804` | `0x08AC` | 8x 4–20 mA current inputs (two ADS1220). STAT_LED/FACT_RES on PE9/PE10 like 4RTD. **Also uses sector 11 for write-once calibration.** |
+| `PLCJS_ETH_MODULE_8AIC_D4MG_...` | `0x504C0804` | `0x08AC` | 8x 4–20 mA current inputs (HW 1.0, two ADS1220). STAT_LED/FACT_RES on PE9/PE10 like 4RTD. **Also uses sector 11 for write-once calibration.** |
 | `PLCJS_ETH_MODULE_8AOC_D4MG_...` | `0x504C0806` | `0x08A0` | 8x 0–20 mA current outputs (DAC80508 + XTR111). PE9/PE10. **Also uses sector 11 for write-once calibration.** |
 | `PLCJS_ETH_MODULE_8UAI_D4MG_...` | `0x504C0807` | `0x08A7` | 8 universal analog inputs (ADS8688 + TPIC6C595/74HC595 key chain). PE9/PE10. Sector 11 **not** used. SYSCLK 160 MHz (own clock tree; irrelevant to the bootloader). |
 | `PLCJS_ETH_MODULE_8AIV_D4MG_...` | `0x504C0805` | `0x08A5` | 8 isolated voltage inputs on one ADS8688 (SPI1 behind an isolator, same wiring as 8UAI, no key chain). PE9/PE10. Sector 11 **not** used. SYSCLK 160 MHz (own clock tree; irrelevant to the bootloader). Bring-up platform for the ADS8688 path. |

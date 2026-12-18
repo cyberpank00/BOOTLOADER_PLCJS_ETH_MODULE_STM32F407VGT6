@@ -34,34 +34,11 @@ $ErrorActionPreference = 'Stop'
 
 $AppBase  = 0x08040000
 $MetaBase = 0x08020000
-$AppMax   = 256KB
-$HdrOff   = 0x200
-
-if (-not (Test-Path $AppBin)) { throw "Image not found: $AppBin" }
-$bin = [IO.File]::ReadAllBytes((Resolve-Path $AppBin))
-
-# --- image sanity (mirrors app_validate_vectors_at / app_validate_header) ------
-if ($bin.Length -lt $HdrOff + 28 -or $bin.Length -gt $AppMax) { throw "Image size $($bin.Length) out of range" }
-$msp   = [BitConverter]::ToUInt32($bin, 0)
-$reset = [BitConverter]::ToUInt32($bin, 4)
-if ($msp -le 0x20000000 -or $msp -gt 0x2001FFF0 -or ($msp -band 7) -ne 0) { throw ('Bad initial MSP 0x{0:X8}' -f $msp) }
-$rt = [uint32]($reset -band [uint32]4294967294)
-if (($reset -band 1) -eq 0 -or $rt -lt $AppBase -or ($rt - $AppBase) -gt ($bin.Length - 2)) { throw ('Bad reset vector 0x{0:X8}' -f $reset) }
-$magic = [BitConverter]::ToUInt32($bin, $HdrOff)
-if ($magic -ne 0x504C434A) { throw ('No fw_header_t at +0x200 (magic 0x{0:X8})' -f $magic) }
-$product = [BitConverter]::ToUInt32($bin, $HdrOff + 4)
-$hw      = [BitConverter]::ToUInt16($bin, $HdrOff + 8)
-$fwver   = [BitConverter]::ToUInt32($bin, $HdrOff + 12)
-$vto     = [BitConverter]::ToUInt32($bin, $HdrOff + 16)
-if ($vto -ne 0) { throw 'fw_header vector_table_offset must be 0' }
-
-Write-Host ('Image   : {0} ({1} bytes)' -f $AppBin, $bin.Length)
-Write-Host ('Header  : product 0x{0:X8}  hw 0x{1:X4}  fw 0x{2:X4}' -f $product, $hw, $fwver)
+$AppBin = (Resolve-Path -LiteralPath $AppBin).Path
 
 # --- metadata ------------------------------------------------------------------
 $meta = Join-Path ([IO.Path]::GetTempPath()) ('metadata_' + [Guid]::NewGuid().ToString('N') + '.bin')
-& "$PSScriptRoot\make_metadata.ps1" -AppBin $AppBin -OutBin $meta `
-    -ProductId ('0x{0:X8}' -f $product) -HwRevision ('0x{0:X4}' -f $hw) -FwVersion ('0x{0:X4}' -f $fwver) | Out-Null
+& "$PSScriptRoot\make_metadata.ps1" -AppBin $AppBin -OutBin $meta
 
 # --- programmer ----------------------------------------------------------------
 if (-not $Cli) {
@@ -76,7 +53,7 @@ if (-not $Cli -or -not (Test-Path $Cli)) { throw 'STM32_Programmer_CLI not found
 
 $conn = @('-c', 'port=SWD', 'mode=UR', 'reset=HWrst')
 if ($Serial) { $conn += "sn=$Serial" }
-$cliArgs = $conn + @('-w', (Resolve-Path $AppBin).Path, ('0x{0:X8}' -f $AppBase), '-v',
+$cliArgs = $conn + @('-w', $AppBin, ('0x{0:X8}' -f $AppBase), '-v',
                   '-w', $meta, ('0x{0:X8}' -f $MetaBase), '-v', '-rst')
 Write-Host "Command : $Cli $($cliArgs -join ' ')"
 if ($DryRun) { Write-Host 'Dry run: nothing programmed.'; Remove-Item $meta -ErrorAction SilentlyContinue; return }
@@ -86,4 +63,3 @@ $rc = $LASTEXITCODE
 Remove-Item $meta -ErrorAction SilentlyContinue
 if ($rc -ne 0) { throw "STM32_Programmer_CLI failed (exit $rc)" }
 Write-Host 'Done. The application should start; confirm with PDP discovery.'
-

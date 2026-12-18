@@ -432,7 +432,7 @@ count (BCD), `TT` = I/O type code.
 | `4aiv`  | 4  | Analog In voltage (05) | `0x504C0405` | `0x010101` |
 | `4ao`   | 4  | Analog Output   (06) | `0x504C0406` | `0x010101` |
 | `8aic`  | 8  | Analog In current (04) | `0x504C0804` | `0x010000` |
-| `8aoc`  | 8  | Analog Out current (06) | `0x504C0806` | `0x010101` |
+| `8aoc`  | 8  | Analog Out current (06) | `0x504C0806` | `0x010200` |
 | `8uai`  | 8  | Universal Analog In (07) | `0x504C0807` | `0x010101` |
 | `8aiv`  | 8  | Analog In voltage (05) | `0x504C0805` | `0x010101` |
 | `8aov`  | 8  | Analog Out voltage (08) | `0x504C0808` | `0x010101` |
@@ -497,6 +497,9 @@ Size and CRC are not header fields: they travel as OTA parameters.
 seeding of an already flashed application; it does not create OTA transport
 parameters or modify the image. Header HW is 16-bit; board HW is 24-bit.
 Compare `(header.hw_revision >> 8)` with `(HW_REVISION_DEFAULT >> 16)`.
+Pass `-AppBin` and `-OutBin` to `make_metadata.ps1`. It validates the vectors
+and header, then uses the image identity. Optional hex `-ProductId`,
+`-HwRevision` and `-FwVersion` must match exactly; they never override the BIN.
 
 ### Service flashing over ST-Link (RMA, debugging)
 
